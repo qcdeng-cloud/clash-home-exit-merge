@@ -1,0 +1,71 @@
+mixed-port: 7890
+allow-lan: false
+mode: rule
+log-level: info
+proxies:
+- name: 🇺🇸 US Home Exit (via US Front 01)
+  type: http
+  server: your-instance-token.example.com
+  port: 7173
+  tls: true
+  servername: your-instance-token.example.com
+  skip-cert-verify: true
+  dialer-proxy: US Front 01
+- name: 🇯🇵 JP Home Exit (via US Front 01)
+  type: socks5
+  server: jp-home.example.com
+  port: 1080
+  username: example-user
+  password: example-password
+  udp: true
+  dialer-proxy: US Front 01
+- name: US Front 01
+  type: vless
+  server: us-front.example.com
+  port: 443
+  uuid: 00000000-0000-0000-0000-000000000000
+  network: ws
+  tls: true
+  servername: us-front.example.com
+  ws-opts:
+    path: /example
+    headers:
+      Host: us-front.example.com
+- name: JP Front 01
+  type: vless
+  server: jp-front.example.com
+  port: 443
+  uuid: 00000000-0000-0000-0000-000000000000
+  network: ws
+  tls: true
+  servername: jp-front.example.com
+  ws-opts:
+    path: /example
+    headers:
+      Host: jp-front.example.com
+- name: HK 01
+  type: ss
+  server: hk.example.com
+  port: 8388
+  cipher: aes-128-gcm
+  password: example-password
+proxy-groups:
+- name: PROXY
+  type: select
+  proxies:
+  - 🇺🇸 US Home Exit (via US Front 01)
+  - 🇯🇵 JP Home Exit (via US Front 01)
+  - US Front 01
+  - JP Front 01
+  - HK 01
+  - DIRECT
+rules:
+- DOMAIN-SUFFIX,openai.com,🇺🇸 US Home Exit (via US Front 01)
+- DOMAIN-SUFFIX,chatgpt.com,🇺🇸 US Home Exit (via US Front 01)
+- DOMAIN-SUFFIX,anthropic.com,🇺🇸 US Home Exit (via US Front 01)
+- DOMAIN-SUFFIX,claude.ai,🇺🇸 US Home Exit (via US Front 01)
+- DOMAIN-SUFFIX,gemini.google.com,🇺🇸 US Home Exit (via US Front 01)
+- DOMAIN-SUFFIX,aistudio.google.com,🇺🇸 US Home Exit (via US Front 01)
+- DOMAIN-SUFFIX,generativelanguage.googleapis.com,🇺🇸 US Home Exit (via US Front 01)
+- DOMAIN-SUFFIX,perplexity.ai,🇺🇸 US Home Exit (via US Front 01)
+- MATCH,PROXY
