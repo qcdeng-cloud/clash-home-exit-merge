@@ -1,0 +1,33 @@
+# Fictional example airport subscription. Replace with your own.
+# Only the `proxies:` list is read; everything else is ignored.
+proxies:
+  - name: "US Front 01"
+    type: vless
+    server: us-front.example.com
+    port: 443
+    uuid: 00000000-0000-0000-0000-000000000000
+    network: ws
+    tls: true
+    servername: us-front.example.com
+    ws-opts:
+      path: /example
+      headers:
+        Host: us-front.example.com
+  - name: "JP Front 01"
+    type: vless
+    server: jp-front.example.com
+    port: 443
+    uuid: 00000000-0000-0000-0000-000000000000
+    network: ws
+    tls: true
+    servername: jp-front.example.com
+    ws-opts:
+      path: /example
+      headers:
+        Host: jp-front.example.com
+  - name: "HK 01"
+    type: ss
+    server: hk.example.com
+    port: 8388
+    cipher: aes-128-gcm
+    password: "example-password"
