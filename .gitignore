@@ -1,0 +1,7 @@
+# Your real configs contain subscription nodes and residential
+# endpoints. They must never be committed.
+airport.yaml
+home-exits.yaml
+clash-meta.yaml
+*.local.yaml
+__pycache__/
