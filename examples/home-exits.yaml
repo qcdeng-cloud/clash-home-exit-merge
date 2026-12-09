@@ -1,0 +1,42 @@
+# Your residential exits. ALL VALUES BELOW ARE FICTIONAL.
+# Never commit your real endpoints, subscriptions or credentials.
+#
+# Each entry:
+#   name   - the chained node name shown in your client.
+#            Put the exit in the name so you can tell at a glance.
+#   front  - an airport node name from airport.yaml; traffic reaches the
+#            home exit through this node (Clash `dialer-proxy`).
+#   proxy  - any Clash/Mihomo proxy mapping for the home exit itself:
+#            HTTPS proxy, SOCKS5, etc. `name` and `dialer-proxy` are
+#            filled in by merge.py.
+
+home_exits:
+  # Example 1: an HTTPS residential proxy (the shape URnetwork's hosted
+  # proxy endpoint takes: type http + tls true, token subdomain as SNI,
+  # no username/password).
+  - name: "🇺🇸 US Home Exit (via US Front 01)"
+    front: "US Front 01"
+    proxy:
+      type: http
+      server: your-instance-token.example.com
+      port: 7173
+      tls: true
+      servername: your-instance-token.example.com
+      skip-cert-verify: true
+
+  # Example 2: a plain SOCKS5 residential exit.
+  - name: "🇯🇵 JP Home Exit (via US Front 01)"
+    front: "US Front 01"
+    proxy:
+      type: socks5
+      server: jp-home.example.com
+      port: 1080
+      username: "example-user"
+      password: "example-password"
+      udp: true
+
+# Optional: override the AI domains routed to the first home chain.
+# Delete this block to use the built-in list, or pass --no-ai-route.
+# ai_domains:
+#   - openai.com
+#   - claude.ai
